@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="喵趣时光 - 专业猫咪宠物服务平台，涵盖品种介绍、科学饲养攻略与在线咨询">
+    <meta name="theme-color" content="#C4A882">
+    <title>喵趣时光 | 治愈系猫咪主题宠物网站</title>
+
+    <!-- Google Fonts 国内镜像 -->
+    <link rel="preconnect" href="https://fonts.googleapis.cn">
+    <link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin>
+    <link href="https://fonts.googleapis.cn/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {50:'#FFFDF7',100:'#FFF8E7',200:'#F5E6CC',300:'#E8D5B7',400:'#D4B896',500:'#C4A882',600:'#A68B6C',700:'#8B7355',800:'#6B5B43'},
+                        coffee: {300:'#C9A87C',400:'#B8956A',500:'#A0784C',600:'#8B6840'}
+                    },
+                    fontFamily: {sans:['"Noto Sans SC"','"PingFang SC"','"Microsoft YaHei"','sans-serif'],display:['"ZCOOL XiaoWei"','serif']},
+                    animation: {'fade-in-up':'fadeInUp 0.7s ease-out forwards','fade-in':'fadeIn 0.6s ease-out forwards','float':'float 3.5s ease-in-out infinite'},
+                    keyframes: {fadeInUp:{'0%':{opacity:'0',transform:'translateY(30px)'},'100%':{opacity:'1',transform:'translateY(0)'}},fadeIn:{'0%':{opacity:'0'},'100%':{opacity:'1'}},float:{'0%,100%':{transform:'translateY(0px)'},'50%':{transform:'translateY(-10px)'}}}
+                }
+            }
+        }
+    </script>
+
+    <!-- 全局样式 -->
+    <style>
+        html{scroll-behavior:smooth}
+        ::-webkit-scrollbar{width:6px}
+        ::-webkit-scrollbar-track{background:#FFF8E7}
+        ::-webkit-scrollbar-thumb{background:#C4A882;border-radius:3px}
+        ::-webkit-scrollbar-thumb:hover{background:#A68B6C}
+        .reveal{opacity:0;transform:translateY(40px);transition:opacity 0.7s ease,transform 0.7s ease}
+        .reveal.visible{opacity:1;transform:translateY(0)}
+        .navbar-scrolled{background:rgba(255,255,255,0.96)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 2px 24px rgba(139,115,85,0.12)}
+        .card-hover{transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.35s ease}
+        .card-hover:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 20px 48px rgba(139,115,85,0.18)}
+        .carousel-slide{transition:opacity 0.8s ease}
+        #backToTop{opacity:0;visibility:hidden;transition:opacity 0.35s ease,visibility 0.35s ease,transform 0.35s ease}
+        #backToTop.show{opacity:1;visibility:visible}
+        #backToTop:hover{transform:translateY(-4px)}
+        #mobileMenu{max-height:0;overflow:hidden;transition:max-height 0.4s ease}
+        #mobileMenu.open{max-height:400px}
+    </style>
+</head>
+<body class="font-sans text-cream-800 antialiased bg-cream-50" style="font-family:'PingFang SC','Microsoft YaHei',sans-serif;color:#6B5B43;background:#FFFDF7">
+
+<!-- 导航栏 -->
+<nav id="navbar" class="fixed top-0 left-0 w-full z-50 bg-transparent transition-all duration-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 lg:h-20">
+            <a href="#hero" class="flex items-center gap-2 no-underline group">
+                <span class="text-3xl">🐱</span>
+                <span class="text-xl font-bold text-cream-800 font-display tracking-wide group-hover:text-coffee-500 transition-colors">喵趣时光</span>
+            </a>
+            <div class="hidden lg:flex items-center gap-8">
+                <a href="#cats" class="text-cream-700 hover:text-coffee-500 font-medium transition-colors">猫咪品种</a>
+                <a href="#guide" class="text-cream-700 hover:text-coffee-500 font-medium transition-colors">饲养攻略</a>
+                <a href="#contact" class="text-cream-700 hover:text-coffee-500 font-medium transition-colors">在线咨询</a>
+                <a href="#contact" class="inline-flex items-center px-5 py-2.5 bg-coffee-500 text-white font-medium rounded-full hover:bg-coffee-600 transition-all shadow-md hover:shadow-lg text-sm">立即预约 ✨</a>
+            </div>
+            <button id="menuToggle" class="lg:hidden flex flex-col gap-1.5 p-2 z-50" aria-label="菜单">
+                <span class="block w-6 h-0.5 bg-cream-700 rounded transition-all duration-300" id="bar1"></span>
+                <span class="block w-6 h-0.5 bg-cream-700 rounded transition-all duration-300" id="bar2"></span>
+                <span class="block w-6 h-0.5 bg-cream-700 rounded transition-all duration-300" id="bar3"></span>
+            </button>
+        </div>
+    </div>
+    <div id="mobileMenu" class="lg:hidden bg-white/95 backdrop-blur-md shadow-lg">
+        <div class="px-6 py-4 flex flex-col gap-4">
+            <a href="#cats" class="mobile-link block py-2 text-cream-700 hover:text-coffee-500 font-medium transition-colors">🐈 猫咪品种</a>
+            <a href="#guide" class="mobile-link block py-2 text-cream-700 hover:text-coffee-500 font-medium transition-colors">📖 饲养攻略</a>
+            <a href="#contact" class="mobile-link block py-2 text-cream-700 hover:text-coffee-500 font-medium transition-colors">💬 在线咨询</a>
+            <a href="#contact" class="inline-flex items-center justify-center px-5 py-2.5 bg-coffee-500 text-white font-medium rounded-full hover:bg-coffee-600 transition-all shadow-md">立即预约 ✨</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section id="hero" class="relative w-full h-screen min-h-[600px] max-h-[900px] overflow-hidden">
+    <div id="carousel" class="relative w-full h-full">
+        <div class="carousel-slide absolute inset-0 opacity-100" data-index="0">
+            <img data-src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1920&q=80" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Crect fill='%23E8D5B7'/%3E%3C/svg%3E" alt="可爱的橘猫" class="lazy-img absolute inset-0 w-full h-full object-cover" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-b from-cream-800/40 via-cream-800/20 to-cream-800/60"></div>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-white text-center px-4">
+                <h1 class="text-4xl sm:text-5xl lg:text-7xl font-display font-bold mb-4 animate-fade-in-up drop-shadow-lg">遇见你的喵星人</h1>
+                <p class="text-lg sm:text-xl lg:text-2xl font-light max-w-2xl animate-fade-in-up drop-shadow" style="animation-delay:0.2s">每一只猫咪都是独特的灵魂，等待与你相遇</p>
+                <a href="#cats" class="mt-8 px-8 py-3 bg-white/20 backdrop-blur-sm border border-white/30 text-white font-medium rounded-full hover:bg-white/30 transition-all animate-fade-in-up" style="animation-delay:0.4s">探索猫咪 →</a>
+            </div>
+        </div>
+        <div class="carousel-slide absolute inset-0 opacity-0" data-index="1">
+            <img data-src="https://images.unsplash.com/photo-1478098711619-5ab0b478d6e6?auto=format&fit=crop&w=1920&q=80" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Crect fill='%23F5E6CC'/%3E%3C/svg%3E" alt="可爱的小奶猫" class="lazy-img absolute inset-0 w-full h-full object-cover" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-b from-cream-800/40 via-cream-800/20 to-cream-800/60"></div>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-white text-center px-4">
+                <h1 class="text-4xl sm:text-5xl lg:text-7xl font-display font-bold mb-4 drop-shadow-lg">科学养宠新方式</h1>
+                <p class="text-lg sm:text-xl lg:text-2xl font-light max-w-2xl drop-shadow">从饮食到健康，全方位呵护你的猫咪伙伴</p>
+                <a href="#guide" class="mt-8 px-8 py-3 bg-white/20 backdrop-blur-sm border border-white/30 text-white font-medium rounded-full hover:bg-white/30 transition-all">查看攻略 →</a>
+            </div>
+        </div>
+        <div class="carousel-slide absolute inset-0 opacity-0" data-index="2">
+            <img data-src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=1920&q=80" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Crect fill='%23D4B896'/%3E%3C/svg%3E" alt="慵懒的白猫" class="lazy-img absolute inset-0 w-full h-full object-cover" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-b from-cream-800/40 via-cream-800/20 to-cream-800/60"></div>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-white text-center px-4">
+                <h1 class="text-4xl sm:text-5xl lg:text-7xl font-display font-bold mb-4 drop-shadow-lg">用心陪伴每一天</h1>
+                <p class="text-lg sm:text-xl lg:text-2xl font-light max-w-2xl drop-shadow">专业宠物顾问，为你的猫咪定制专属养护方案</p>
+                <a href="#contact" class="mt-8 px-8 py-3 bg-white/20 backdrop-blur-sm border border-white/30 text-white font-medium rounded-full hover:bg-white/30 transition-all">立即咨询 →</a>
+            </div>
+        </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3 z-20"><button class="dot w-3 h-3 rounded-full bg-white transition-all duration-300 active" data-index="0" style="width:24px" aria-label="第1张"></button><button class="dot w-3 h-3 rounded-full bg-white/60 hover:bg-white transition-all duration-300" data-index="1" aria-label="第2张"></button><button class="dot w-3 h-3 rounded-full bg-white/60 hover:bg-white transition-all duration-300" data-index="2" aria-label="第3张"></button></div>
+    <button id="prevSlide" class="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 items-center justify-center rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/40 transition-all text-white text-2xl" aria-label="上一张">&lsaquo;</button><button id="nextSlide" class="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 items-center justify-center rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/40 transition-all text-white text-2xl" aria-label="下一张">&rsaquo;</button>
+    <div class="absolute bottom-28 sm:bottom-24 left-1/2 -translate-x-1/2 z-20 animate-float"><svg class="w-6 h-6 text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg></div>
+</section>
+
+
+<!-- 猫咪卡片 -->
+<section id="cats" class="py-16 sm:py-20 lg:py-28 bg-gradient-to-b from-cream-50 via-white to-cream-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 sm:mb-16 reveal">
+            <span class="inline-block px-4 py-1 bg-cream-200 text-coffee-600 text-sm font-medium rounded-full mb-4">🐾 猫咪家族</span>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-cream-800 mb-4">热门猫咪品种</h2>
+            <p class="text-cream-500 max-w-xl mx-auto text-base sm:text-lg">每一品种都有其独特的魅力，选择最适合你的那只喵</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+
+<article class="reveal card-hover bg-white rounded-2xl overflow-hidden shadow-md border border-cream-200/60 group">
+    <div class="relative overflow-hidden aspect-[4/3]">
+        <img data-src="https://images.unsplash.com/photo-1629624467541-f73ef8f12df2?auto=format&fit=crop&w=600&q=80" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 450'%3E%3Crect fill='%23E8D5B7'/%3E%3C/svg%3E" alt="英国短毛猫" class="lazy-img w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy">
+        <div class="absolute top-3 left-3"><span class="px-3 py-1 bg-white/90 backdrop-blur-sm text-coffee-600 text-xs font-medium rounded-full shadow-sm">⭐ 热门推荐</span></div>
+    </div>
+    <div class="p-5 sm:p-6"><div class="flex items-center gap-2 mb-2"><h3 class="text-lg sm:text-xl font-bold text-cream-800">英国短毛猫</h3><span class="text-xs text-cream-400">British Shorthair</span></div>
+    <p class="text-cream-500 text-sm leading-relaxed mb-4">体态圆润、性格安静的猫咪贵族，蓝灰色被毛是它最经典的标志。</p>
+    <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-cream-100 text-cream-600 text-xs rounded-full">🐱 温顺亲人</span><span class="px-3 py-1 bg-cream-100 text-cream-600 text-xs rounded-full">🏠 适合家庭</span><span class="px-3 py-1 bg-cream-100 text-cream-600 text-xs rounded-full">✨ 易护理</span></div></div>
+</article>
+
+<article class="reveal card-hover bg-white rounded-2xl overflow-hidden shadow-md border border-cream-200/60 group" style="transition-delay:0.1s">
+    <div class="relative overflow-hidden aspect-[4/3]">
+        <img data-src="https://images.unsplash.com/photo-1666186932269-93c66a1b5fdc?auto=format&fit=crop&w=600&q=80" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 450'%3E%3Crect fill='%23F5E6CC'/%3E%3C/svg%3E" alt="布偶猫" class="lazy-img w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy">
+    </div>
+    <div class="p-5 sm:p-6"><div class="flex items-center gap-2 mb-2"><h3 class="text-lg sm:text-xl font-bold text-cream-800">布偶猫</h3><span class="text-xs text-cream-400">Ragdoll</span></div>
+    <p class="text-cream-500 text-sm leading-relaxed mb-4">拥有一双湛蓝大眼睛的长毛仙女猫，性格温顺黏人如布偶般柔软。</p>
+    <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-cream-100 text-cream-600 text-xs rounded-full">💙 蓝眼睛</span><span class="px-3 py-1 bg-cream-100 text-cream-600 text-xs rounded-full">🤗 超黏人</span><span class="px-3 py-1 bg-cream-100 text-cream-600 text-xs rounded-full">👶 儿童友好</span></div></div>
+</article>
+
+<article class="reveal card-hover bg-white rounded-2xl overflow-hidden shadow-md border border-cream-200/60 group" style="transition-delay:0.2s">
+    <div class="relative overflow-hidden aspect-[4/3]">
+        <img data-src="https://images.unsplash.com/photo-1592652426689-4e4f12c4aef5?auto=format&fit=crop&w=600&q=80" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 450'%3E%3Crect fill='%23D4B896'/%3E%3C/svg%3E" alt="暹罗猫" class="lazy-img w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy">
+    </div>
+    <div class="p-5 sm:p-6"><div class="flex items-center gap-2 mb-2"><h3 class="text-lg sm:text-xl font-bold text-cream-800">暹罗猫</h3><span class="text-xs text-cream-400">Siamese</span></div>
+    <p class="text-cream-500 text-sm leading-relaxed mb-4">来自泰国的优雅精灵，拥有重点色花纹和异常响亮的嗓音。</p>
+    <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-cream-100 text-cream-600 text-xs rounded-full">🗣️ 爱说话</span><span class="px-3 py-1 bg-cream-100 text-cream-600 text-xs rounded-full">🧠 高智商</span><span class="px-3 py-1 bg-cream-100 text-cream-600 text-xs rounded-full">🏃 活泼好动</span></div></div>
+</article>
+
+<article class="reveal card-hover bg-white rounded-2xl overflow-hidden shadow-md border border-cream-200/60 group" style="transition-delay:0.15s">
+    <div class="relative overflow-hidden aspect-[4/3]">
+        <img data-src="https://images.unsplash.com/photo-1665568597936-987a404d35f2?auto=format&fit=crop&w=600&q=80" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 450'%3E%3Crect fill='%23E8D5B7'/%3E%3C/svg%3E" alt="缅因猫" class="lazy-img w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" style="object-position:center 20%" loading="lazy">
+        <div class="absolute top-3 left-3"><span class="px-3 py-1 bg-white/90 backdrop-blur-sm text-coffee-600 text-xs font-medium rounded-full shadow-sm">🔥 巨型萌宠</span></div>
+    </div>
+    <div class="p-5 sm:p-6"><div class="flex items-center gap-2 mb-2"><h3 class="text-lg sm:text-xl font-bold text-cream-800">缅因猫</h3><span class="text-xs text-cream-400">Maine Coon</span></div>
+    <p class="text-cream-500 text-sm leading-relaxed mb-4">体型最大的家猫品种之一，外表霸气内心温柔的大个子。</p>
+    <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-cream-100 text-cream-600 text-xs rounded-full">🦁 体型巨大</span><span class="px-3 py-1 bg-cream-100 text-cream-600 text-xs rounded-full">❤️ 性格温顺</span><span class="px-3 py-1 bg-cream-100 text-cream-600 text-xs rounded-full">🧥 长毛蓬松</span></div></div>
+</article>
+
+<article class="reveal card-hover bg-white rounded-2xl overflow-hidden shadow-md border border-cream-200/60 group" style="transition-delay:0.25s">
+    <div class="relative overflow-hidden aspect-[4/3]">
+        <img data-src="https://images.unsplash.com/photo-1685377507301-e01b4c17e1f0?auto=format&fit=crop&w=600&q=80" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 450'%3E%3Crect fill='%23F5E6CC'/%3E%3C/svg%3E" alt="苏格兰折耳猫" class="lazy-img w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy">
+    </div>
+    <div class="p-5 sm:p-6"><div class="flex items-center gap-2 mb-2"><h3 class="text-lg sm:text-xl font-bold text-cream-800">苏格兰折耳猫</h3><span class="text-xs text-cream-400">Scottish Fold</span></div>
+    <p class="text-cream-500 text-sm leading-relaxed mb-4">独特的前折耳朵是它最大的特征，圆圆的脸蛋充满无辜萌态。</p>
+    <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-cream-100 text-cream-600 text-xs rounded-full">👂 折耳可爱</span><span class="px-3 py-1 bg-cream-100 text-cream-600 text-xs rounded-full">😇 安静乖巧</span><span class="px-3 py-1 bg-cream-100 text-cream-600 text-xs rounded-full">🏡 室内首选</span></div></div>
+</article>
+
+<article class="reveal card-hover bg-white rounded-2xl overflow-hidden shadow-md border border-cream-200/60 group" style="transition-delay:0.3s">
+    <div class="relative overflow-hidden aspect-[4/3]">
+        <img data-src="https://images.unsplash.com/photo-1677629827773-7827612b0ece?auto=format&fit=crop&w=600&q=80" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 450'%3E%3Crect fill='%23D4B896'/%3E%3C/svg%3E" alt="波斯猫" class="lazy-img w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy">
+    </div>
+    <div class="p-5 sm:p-6"><div class="flex items-center gap-2 mb-2"><h3 class="text-lg sm:text-xl font-bold text-cream-800">波斯猫</h3><span class="text-xs text-cream-400">Persian</span></div>
+    <p class="text-cream-500 text-sm leading-relaxed mb-4">拥有华丽长毛和扁平脸孔的猫中贵族，优雅慵懒的气质让人着迷。</p>
+    <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-cream-100 text-cream-600 text-xs rounded-full">👑 贵族气质</span><span class="px-3 py-1 bg-cream-100 text-cream-600 text-xs rounded-full">🛁 需勤梳理</span><span class="px-3 py-1 bg-cream-100 text-cream-600 text-xs rounded-full">😴 安静优雅</span></div></div>
+</article>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- 饲养攻略 -->
+<section id="guide" class="py-16 sm:py-20 lg:py-28 bg-white relative overflow-hidden">
+    <div class="absolute -top-24 -right-24 w-64 h-64 bg-cream-200/30 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-cream-300/20 rounded-full blur-3xl"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="text-center mb-12 sm:mb-16 reveal">
+            <span class="inline-block px-4 py-1 bg-cream-200 text-coffee-600 text-sm font-medium rounded-full mb-4">📖 养宠百科</span>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-cream-800 mb-4">科学饲养攻略</h2>
+            <p class="text-cream-500 max-w-xl mx-auto text-base sm:text-lg">从饮食到健康管理，给你最专业的养猫指导</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+
+<div class="reveal bg-cream-50 rounded-2xl p-6 sm:p-8 border border-cream-200/60 hover:border-coffee-300 transition-colors group">
+    <div class="flex items-start gap-4 mb-4"><div class="flex-shrink-0 w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-3xl shadow-sm group-hover:shadow-md transition-shadow">🍖</div><div><h3 class="text-xl font-bold text-cream-800 mb-2">科学喂养指南</h3><p class="text-cream-500 text-sm leading-relaxed">不同年龄阶段猫咪的营养需求各不相同。幼猫需要高蛋白高能量食物，成猫注重均衡营养，老年猫则需要低磷低钠配方。建议选择正规品牌猫粮，避免人类食物投喂。</p></div></div>
+    <ul class="space-y-2 text-sm text-cream-600"><li class="flex items-center gap-2"><span class="text-coffee-500">✓</span> 每日定时定量喂食，保持新鲜饮水</li><li class="flex items-center gap-2"><span class="text-coffee-500">✓</span> 幼猫每日4-6餐，成猫每日2-3餐</li><li class="flex items-center gap-2"><span class="text-coffee-500">✓</span> 避免牛奶（乳糖不耐受）、巧克力、洋葱</li></ul>
+</div>
+
+<div class="reveal bg-cream-50 rounded-2xl p-6 sm:p-8 border border-cream-200/60 hover:border-coffee-300 transition-colors group" style="transition-delay:0.1s">
+    <div class="flex items-start gap-4 mb-4"><div class="flex-shrink-0 w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-3xl shadow-sm group-hover:shadow-md transition-shadow">✂️</div><div><h3 class="text-xl font-bold text-cream-800 mb-2">日常护理技巧</h3><p class="text-cream-500 text-sm leading-relaxed">定期梳毛不仅能让猫咪被毛光亮，还能减少毛球症发生。长毛猫每日梳理一次，短毛猫每周2-3次。同时定期修剪指甲、清洁耳朵和牙齿也必不可少。</p></div></div>
+    <ul class="space-y-2 text-sm text-cream-600"><li class="flex items-center gap-2"><span class="text-coffee-500">✓</span> 长毛猫每日梳理，短毛猫每周2-3次</li><li class="flex items-center gap-2"><span class="text-coffee-500">✓</span> 每2-3周修剪一次指甲</li><li class="flex items-center gap-2"><span class="text-coffee-500">✓</span> 每月清洁一次耳朵，预防耳螨</li></ul>
+</div>
+
+<div class="reveal bg-cream-50 rounded-2xl p-6 sm:p-8 border border-cream-200/60 hover:border-coffee-300 transition-colors group" style="transition-delay:0.2s">
+    <div class="flex items-start gap-4 mb-4"><div class="flex-shrink-0 w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-3xl shadow-sm group-hover:shadow-md transition-shadow">🏥</div><div><h3 class="text-xl font-bold text-cream-800 mb-2">健康与疫苗</h3><p class="text-cream-500 text-sm leading-relaxed">猫咪需要定期接种疫苗和体检。核心疫苗（猫三联）是必须的，狂犬疫苗视地区政策而定。建议每年进行一次全面体检，及早发现潜在健康问题。</p></div></div>
+    <ul class="space-y-2 text-sm text-cream-600"><li class="flex items-center gap-2"><span class="text-coffee-500">✓</span> 幼猫8周龄开始接种猫三联疫苗</li><li class="flex items-center gap-2"><span class="text-coffee-500">✓</span> 建议每年进行一次健康体检</li><li class="flex items-center gap-2"><span class="text-coffee-500">✓</span> 定期体内外驱虫（每3个月一次）</li></ul>
+</div>
+
+<div class="reveal bg-cream-50 rounded-2xl p-6 sm:p-8 border border-cream-200/60 hover:border-coffee-300 transition-colors group" style="transition-delay:0.3s">
+    <div class="flex items-start gap-4 mb-4"><div class="flex-shrink-0 w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-3xl shadow-sm group-hover:shadow-md transition-shadow">🧶</div><div><h3 class="text-xl font-bold text-cream-800 mb-2">环境丰容与互动</h3><p class="text-cream-500 text-sm leading-relaxed">室内猫需要充足的攀爬空间和互动玩具来保持身心健康。猫爬架、逗猫棒、益智玩具都是不错的选择。每天至少15分钟的互动玩耍时间非常重要。</p></div></div>
+    <ul class="space-y-2 text-sm text-cream-600"><li class="flex items-center gap-2"><span class="text-coffee-500">✓</span> 配置猫爬架和猫抓板满足天性</li><li class="flex items-center gap-2"><span class="text-coffee-500">✓</span> 每日至少15分钟互动玩耍</li><li class="flex items-center gap-2"><span class="text-coffee-500">✓</span> 窗边设置猫咪观景台</li></ul>
+</div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- 咨询表单 -->
+<section id="contact" class="py-16 sm:py-20 lg:py-28 bg-gradient-to-b from-cream-100 via-cream-50 to-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 sm:mb-16 reveal">
+            <span class="inline-block px-4 py-1 bg-cream-200 text-coffee-600 text-sm font-medium rounded-full mb-4">💬 在线服务</span>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-cream-800 mb-4">猫咪养护咨询</h2>
+            <p class="text-cream-500 max-w-xl mx-auto text-base sm:text-lg">填写以下信息，我们的专业顾问将在24小时内与你联系</p>
+        </div>
+        <div class="reveal bg-white rounded-3xl shadow-xl border border-cream-200/60 p-6 sm:p-8 lg:p-10">
+            <form id="consultForm" class="space-y-5" novalidate>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div><label for="name" class="block text-sm font-medium text-cream-700 mb-2">你的姓名 <span class="text-red-400">*</span></label><input type="text" id="name" name="name" required placeholder="请输入你的姓名" class="w-full px-4 py-3 bg-cream-50 border border-cream-300 rounded-xl text-cream-800 placeholder-cream-400 focus:border-coffee-400 focus:ring-2 focus:ring-coffee-400/20 transition-all" autocomplete="name"><p class="text-red-400 text-xs mt-1 hidden" id="nameError">请输入有效的姓名（2-20个字符）</p></div>
+                    <div><label for="phone" class="block text-sm font-medium text-cream-700 mb-2">手机号码 <span class="text-red-400">*</span></label><input type="tel" id="phone" name="phone" required placeholder="请输入手机号码" class="w-full px-4 py-3 bg-cream-50 border border-cream-300 rounded-xl text-cream-800 placeholder-cream-400 focus:border-coffee-400 focus:ring-2 focus:ring-coffee-400/20 transition-all" autocomplete="tel"><p class="text-red-400 text-xs mt-1 hidden" id="phoneError">请输入有效的11位中国大陆手机号</p></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div><label for="breed" class="block text-sm font-medium text-cream-700 mb-2">猫咪品种 <span class="text-red-400">*</span></label><select id="breed" name="breed" required class="w-full px-4 py-3 bg-cream-50 border border-cream-300 rounded-xl text-cream-800 focus:border-coffee-400 focus:ring-2 focus:ring-coffee-400/20 transition-all"><option value="" disabled selected>请选择猫咪品种</option><option value="british">英国短毛猫</option><option value="ragdoll">布偶猫</option><option value="siamese">暹罗猫</option><option value="maine">缅因猫</option><option value="scottish">苏格兰折耳猫</option><option value="persian">波斯猫</option><option value="other">其他品种</option></select><p class="text-red-400 text-xs mt-1 hidden" id="breedError">请选择猫咪品种</p></div>
+                    <div><label for="age" class="block text-sm font-medium text-cream-700 mb-2">猫咪年龄</label><select id="age" name="age" class="w-full px-4 py-3 bg-cream-50 border border-cream-300 rounded-xl text-cream-800 focus:border-coffee-400 focus:ring-2 focus:ring-coffee-400/20 transition-all"><option value="" disabled selected>请选择年龄范围</option><option value="kitten">幼猫（0-1岁）</option><option value="young">青年猫（1-3岁）</option><option value="adult">成年猫（3-7岁）</option><option value="senior">老年猫（7岁以上）</option></select></div>
+                </div>
+                <div><label for="message" class="block text-sm font-medium text-cream-700 mb-2">咨询内容</label><textarea id="message" name="message" rows="4" placeholder="请描述你想咨询的问题（如饮食建议、行为问题、健康疑虑等）" class="w-full px-4 py-3 bg-cream-50 border border-cream-300 rounded-xl text-cream-800 placeholder-cream-400 focus:border-coffee-400 focus:ring-2 focus:ring-coffee-400/20 transition-all resize-none"></textarea></div>
+                <div class="flex flex-col sm:flex-row items-center gap-4 pt-2"><button type="submit" class="w-full sm:w-auto px-8 py-3.5 bg-coffee-500 text-white font-semibold rounded-full hover:bg-coffee-600 transition-all shadow-lg hover:shadow-xl active:scale-95">🐾 提交咨询</button><p class="text-xs text-cream-400">提交即表示同意我们的<a href="#" class="text-coffee-500 hover:underline">隐私政策</a></p></div>
+                <div id="formSuccess" class="hidden p-4 bg-green-50 border border-green-200 rounded-xl text-green-700 text-sm text-center">✅ 咨询已提交成功！我们将在24小时内与你联系。</div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="bg-cream-800 text-cream-200 py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
+            <div class="lg:col-span-1"><div class="flex items-center gap-2 mb-4"><span class="text-3xl">🐱</span><span class="text-xl font-bold text-white font-display">喵趣时光</span></div><p class="text-cream-300 text-sm leading-relaxed mb-4">专注猫咪养护服务，用专业与爱心守护每一只猫咪的幸福生活。</p><div class="flex gap-3"><a href="#" class="w-10 h-10 bg-cream-700 hover:bg-coffee-500 rounded-full flex items-center justify-center text-cream-200 transition-colors" aria-label="微信">💬</a><a href="#" class="w-10 h-10 bg-cream-700 hover:bg-coffee-500 rounded-full flex items-center justify-center text-cream-200 transition-colors" aria-label="微博">📢</a><a href="#" class="w-10 h-10 bg-cream-700 hover:bg-coffee-500 rounded-full flex items-center justify-center text-cream-200 transition-colors" aria-label="抖音">🎵</a></div></div>
+            <div><h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">快速导航</h4><ul class="space-y-2.5"><li><a href="#hero" class="text-cream-300 hover:text-white transition-colors text-sm">首页</a></li><li><a href="#cats" class="text-cream-300 hover:text-white transition-colors text-sm">猫咪品种</a></li><li><a href="#guide" class="text-cream-300 hover:text-white transition-colors text-sm">饲养攻略</a></li><li><a href="#contact" class="text-cream-300 hover:text-white transition-colors text-sm">在线咨询</a></li></ul></div>
+            <div><h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">服务项目</h4><ul class="space-y-2.5"><li><a href="#" class="text-cream-300 hover:text-white transition-colors text-sm">品种咨询</a></li><li><a href="#" class="text-cream-300 hover:text-white transition-colors text-sm">喂养指导</a></li><li><a href="#" class="text-cream-300 hover:text-white transition-colors text-sm">健康管理</a></li><li><a href="#" class="text-cream-300 hover:text-white transition-colors text-sm">行为训练</a></li></ul></div>
+            <div><h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">联系我们</h4><ul class="space-y-2.5 text-sm text-cream-300"><li class="flex items-center gap-2">📧 service@meowtime.com</li><li class="flex items-center gap-2">📞 400-888-6666</li><li class="flex items-center gap-2">📍 上海市浦东新区喵星路88号</li><li class="flex items-center gap-2">🕐 周一至周日 9:00-21:00</li></ul></div>
+        </div>
+        <div class="pt-8 border-t border-cream-700 text-center text-cream-400 text-xs"><p>© 2026 喵趣时光 MeowTime. All rights reserved.</p></div>
+    </div>
+</footer>
+
+<!-- 返回顶部 -->
+<button id="backToTop" class="fixed bottom-8 right-6 sm:right-8 z-40 w-12 h-12 bg-coffee-500 text-white rounded-full shadow-lg flex items-center justify-center text-xl hover:bg-coffee-600 transition-all" aria-label="返回顶部">↑</button>
+
+
+<!-- JS -->
+<script>
+(function(){
+'use strict';
+
+// 导航滚动
+var navbar=document.getElementById('navbar'),backToTop=document.getElementById('backToTop');
+function updateNavbarOnScroll(){var s=window.pageYOffset||document.documentElement.scrollTop;if(s>60){navbar.classList.add('navbar-scrolled');backToTop.classList.add('show')}else{navbar.classList.remove('navbar-scrolled');backToTop.classList.remove('show')}}
+window.addEventListener('scroll',updateNavbarOnScroll,{passive:true});
+
+// 移动菜单
+var menuToggle=document.getElementById('menuToggle'),mobileMenu=document.getElementById('mobileMenu'),bar1=document.getElementById('bar1'),bar2=document.getElementById('bar2'),bar3=document.getElementById('bar3'),mobileLinks=mobileMenu.querySelectorAll('.mobile-link'),menuOpen=false;
+function toggleMenu(){menuOpen=!menuOpen;if(menuOpen){mobileMenu.classList.add('open');bar1.style.transform='rotate(45deg) translate(5px,5px)';bar2.style.opacity='0';bar3.style.transform='rotate(-45deg) translate(5px,-5px)'}else{mobileMenu.classList.remove('open');bar1.style.transform='none';bar2.style.opacity='1';bar3.style.transform='none'}}
+function closeMenu(){if(!menuOpen)return;menuOpen=false;mobileMenu.classList.remove('open');bar1.style.transform='none';bar2.style.opacity='1';bar3.style.transform='none'}
+menuToggle.addEventListener('click',toggleMenu);for(var i=0;i<mobileLinks.length;i++)mobileLinks[i].addEventListener('click',closeMenu);
+var navLinks=navbar.querySelectorAll('a[href^="#"]');for(var j=0;j<navLinks.length;j++)navLinks[j].addEventListener('click',closeMenu);
+
+// 轮播
+var slides=document.querySelectorAll('.carousel-slide'),dots=document.querySelectorAll('.dot'),prevBtn=document.getElementById('prevSlide'),nextBtn=document.getElementById('nextSlide'),currentSlide=0,totalSlides=slides.length,autoPlayInterval,autoPlayDelay=5000;
+function goToSlide(idx){if(idx<0)idx=totalSlides-1;if(idx>=totalSlides)idx=0;for(var s=0;s<totalSlides;s++){slides[s].style.opacity=(s===idx)?'1':'0';slides[s].style.pointerEvents=(s===idx)?'auto':'none'}for(var d=0;d<dots.length;d++){if(d===idx){dots[d].style.width='24px';dots[d].style.background='#fff'}else{dots[d].style.width='12px';dots[d].style.background='rgba(255,255,255,0.6)'}}currentSlide=idx}
+function nextSlideFn(){goToSlide(currentSlide+1)}
+function prevSlideFn(){goToSlide(currentSlide-1)}
+function startAutoPlay(){stopAutoPlay();autoPlayInterval=setInterval(nextSlideFn,autoPlayDelay)}
+function stopAutoPlay(){if(autoPlayInterval){clearInterval(autoPlayInterval);autoPlayInterval=null}}
+if(prevBtn)prevBtn.addEventListener('click',function(){prevSlideFn();startAutoPlay()});
+if(nextBtn)nextBtn.addEventListener('click',function(){nextSlideFn();startAutoPlay()});
+for(var dd=0;dd<dots.length;dd++){(function(idx){dots[idx].addEventListener('click',function(){goToSlide(idx);startAutoPlay()})})(dd)}
+var carousel=document.getElementById('carousel'),touchStartX=0;
+carousel.addEventListener('touchstart',function(e){touchStartX=e.changedTouches[0].screenX},{passive:true});
+carousel.addEventListener('touchend',function(e){var diff=touchStartX-e.changedTouches[0].screenX;if(Math.abs(diff)>50){diff>0?nextSlideFn():prevSlideFn();startAutoPlay()}});
+carousel.addEventListener('mouseenter',stopAutoPlay);carousel.addEventListener('mouseleave',startAutoPlay);
+goToSlide(0);startAutoPlay();
+
+// 滚动渐入
+var revealElements=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){var observer=new IntersectionObserver(function(entries){for(var e=0;e<entries.length;e++){if(entries[e].isIntersecting){entries[e].target.classList.add('visible');observer.unobserve(entries[e].target)}}},{threshold:0.1,rootMargin:'0px 0px -50px 0px'});for(var r=0;r<revealElements.length;r++)observer.observe(revealElements[r])}else{for(var f=0;f<revealElements.length;f++)revealElements[f].classList.add('visible')}
+
+// 图片懒加载
+var lazyImages=document.querySelectorAll('.lazy-img');
+if('IntersectionObserver' in window){var imgObserver=new IntersectionObserver(function(entries){for(var ei=0;ei<entries.length;ei++){if(entries[ei].isIntersecting){var img=entries[ei].target,ds=img.getAttribute('data-src');if(ds){img.src=ds;img.removeAttribute('data-src')}imgObserver.unobserve(img)}}},{rootMargin:'200px 0px'});for(var li=0;li<lazyImages.length;li++)imgObserver.observe(lazyImages[li])}else{for(var lf=0;lf<lazyImages.length;lf++){var img=lazyImages[lf],ds=img.getAttribute('data-src');if(ds){img.src=ds;img.removeAttribute('data-src')}}}
+
+// 表单校验
+var consultForm=document.getElementById('consultForm'),formSuccess=document.getElementById('formSuccess'),nameInput=document.getElementById('name'),phoneInput=document.getElementById('phone'),breedSelect=document.getElementById('breed'),nameError=document.getElementById('nameError'),phoneError=document.getElementById('phoneError'),breedError=document.getElementById('breedError');
+function showFieldError(el,msgEl){el.classList.add('!border-red-300','!bg-red-50');if(msgEl)msgEl.classList.remove('hidden')}
+function clearFieldError(el,msgEl){el.classList.remove('!border-red-300','!bg-red-50');if(msgEl)msgEl.classList.add('hidden')}
+nameInput.addEventListener('input',function(){clearFieldError(nameInput,nameError)});
+phoneInput.addEventListener('input',function(){clearFieldError(phoneInput,phoneError)});
+breedSelect.addEventListener('change',function(){clearFieldError(breedSelect,breedError)});
+function validateForm(){var valid=true,nv=nameInput.value.trim();if(!nv||!/^[\u4e00-\u9fa5a-zA-Z\s·•]{2,20}$/.test(nv)){showFieldError(nameInput,nameError);valid=false}
+var pv=phoneInput.value.trim();if(!pv||!/^1[3-9]\d{9}$/.test(pv)){showFieldError(phoneInput,phoneError);valid=false}
+if(!breedSelect.value){showFieldError(breedSelect,breedError);valid=false}
+return valid}
+consultForm.addEventListener('submit',function(e){e.preventDefault();formSuccess.classList.add('hidden');if(validateForm()){formSuccess.classList.remove('hidden');consultForm.reset();formSuccess.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){formSuccess.classList.add('hidden')},5000)}else{var firstErr=document.querySelector('.!border-red-300');if(firstErr){firstErr.scrollIntoView({behavior:'smooth',block:'center'});firstErr.focus()}}});
+
+// 返回顶部
+backToTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+
+// 初始化
+updateNavbarOnScroll();
+})();
+</script>
+
+</body>
+</html>
